@@ -1,26 +1,18 @@
-import project1 from "@/assets/project-1.jpg";
-import project2 from "@/assets/project-2.jpg";
-import project3 from "@/assets/project-3.jpg";
-
-const Portfolio = () => {
-  const projects = [
+const Experience = () => {
+  const experiences = [
     {
-      image: project1,
-      title: "MINIMAL RESIDENCE",
-      location: "NEW YORK, 2024",
-      description: "A contemporary home focusing on light, space, and material honesty"
+      company: "RUNIT",
+      role: "Software Engineer",
+      period: "Feb 2025 - Sep 2025",
+      type: "Contract • Remote",
+      description: "Managing backend infrastructure for a ride-hailing mobile app using Python and Django. Implementing real-time task processing with Celery and Redis, payment integration with Paystack, and real-time updates via Supabase. Containerizing applications with Docker and managing deployment on Google Cloud Platform."
     },
     {
-      image: project2,
-      title: "CORPORATE HEADQUARTERS",
-      location: "LONDON, 2023",
-      description: "Modern office space emphasizing collaboration and natural elements"
-    },
-    {
-      image: project3,
-      title: "CULTURAL CENTER",
-      location: "TOKYO, 2023",
-      description: "Public architecture that bridges tradition with contemporary design"
+      company: "PRUNEDGE TECHNOLOGIES",
+      role: "Software Engineer Intern",
+      period: "Jan 2024 - Apr 2024",
+      type: "Hybrid • Lagos",
+      description: "Collaborated with teams to design, develop, and test innovative software solutions. Practiced test-driven development using Python, Django, Django Rest Framework, Git, Jira, and GitHub Actions for coding, version control, issue tracking, and deployment."
     }
   ];
 
@@ -29,40 +21,37 @@ const Portfolio = () => {
       <div className="container mx-auto px-6">
         <div className="max-w-7xl mx-auto">
           <div className="mb-20">
-            <h2 className="text-minimal text-muted-foreground mb-4">SELECTED WORK</h2>
+            <h2 className="text-minimal text-muted-foreground mb-4">EXPERIENCE</h2>
             <h3 className="text-4xl md:text-6xl font-light text-architectural">
-              Our Projects
+              Where I've Worked
             </h3>
           </div>
           
-          <div className="space-y-32">
-            {projects.map((project, index) => (
-              <div key={index} className="group">
-                <div className="relative overflow-hidden">
-                  <img 
-                    src={project.image} 
-                    alt={project.title}
-                    className="w-full h-[70vh] object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                </div>
-                
-                <div className="mt-8 grid md:grid-cols-3 gap-8">
+          <div className="space-y-16">
+            {experiences.map((exp, index) => (
+              <div key={index} className="group border-l-2 border-border hover:border-foreground transition-colors duration-500 pl-8">
+                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6">
                   <div>
                     <h4 className="text-2xl font-light text-architectural mb-2">
-                      {project.title}
+                      {exp.role}
                     </h4>
-                    <p className="text-minimal text-muted-foreground">
-                      {project.location}
+                    <p className="text-xl text-foreground">
+                      {exp.company}
                     </p>
                   </div>
-                  
-                  <div className="md:col-span-2">
-                    <p className="text-muted-foreground leading-relaxed">
-                      {project.description}
+                  <div className="text-right">
+                    <p className="text-minimal text-muted-foreground">
+                      {exp.period}
+                    </p>
+                    <p className="text-sm text-muted-foreground mt-1">
+                      {exp.type}
                     </p>
                   </div>
                 </div>
+                
+                <p className="text-muted-foreground leading-relaxed max-w-3xl">
+                  {exp.description}
+                </p>
               </div>
             ))}
           </div>
@@ -72,4 +61,4 @@ const Portfolio = () => {
   );
 };
 
-export default Portfolio;
+export default Experience;

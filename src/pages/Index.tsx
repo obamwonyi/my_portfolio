@@ -1,8 +1,8 @@
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
-import Services from "@/components/Services";
+import Skills from "@/components/Services";
 import About from "@/components/About";
-import Portfolio from "@/components/Portfolio";
+import Experience from "@/components/Portfolio";
 import Contact from "@/components/Contact";
 
 const Index = () => {
@@ -10,9 +10,9 @@ const Index = () => {
     <div className="min-h-screen">
       <Navigation />
       <Hero />
-      <Services />
+      <Experience />
+      <Skills />
       <About />
-      <Portfolio />
       <Contact />
     </div>
   );
