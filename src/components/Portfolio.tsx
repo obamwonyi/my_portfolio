@@ -1,4 +1,10 @@
+import { motion, useInView, Variants } from "framer-motion";
+import { useRef } from "react";
+
 const Experience = () => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
   const experiences = [
     {
       company: "RUNIT",
@@ -16,20 +22,48 @@ const Experience = () => {
     }
   ];
 
+  const containerVariants: Variants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.2, delayChildren: 0.1 }
+    }
+  };
+
+  const itemVariants: Variants = {
+    hidden: { opacity: 0, x: -30 },
+    visible: { opacity: 1, x: 0 }
+  };
+
   return (
-    <section id="work" className="py-32 bg-muted">
+    <section id="work" className="py-32 bg-muted" ref={ref}>
       <div className="container mx-auto px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="mb-20">
+          <motion.div 
+            className="mb-20"
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+            transition={{ duration: 0.6 }}
+          >
             <h2 className="text-minimal text-muted-foreground mb-4">EXPERIENCE</h2>
             <h3 className="text-4xl md:text-6xl font-light text-architectural">
               Where I've Worked
             </h3>
-          </div>
+          </motion.div>
           
-          <div className="space-y-16">
+          <motion.div 
+            className="space-y-16"
+            variants={containerVariants}
+            initial="hidden"
+            animate={isInView ? "visible" : "hidden"}
+          >
             {experiences.map((exp, index) => (
-              <div key={index} className="group border-l-2 border-border hover:border-foreground transition-colors duration-500 pl-8">
+              <motion.div 
+                key={index} 
+                className="group border-l-2 border-border hover:border-foreground transition-colors duration-500 pl-8"
+                variants={itemVariants}
+                transition={{ duration: 0.6 }}
+              >
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6">
                   <div>
                     <h4 className="text-2xl font-light text-architectural mb-2">
@@ -52,9 +86,9 @@ const Experience = () => {
                 <p className="text-muted-foreground leading-relaxed max-w-3xl">
                   {exp.description}
                 </p>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

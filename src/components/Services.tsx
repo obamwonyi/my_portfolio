@@ -1,4 +1,10 @@
+import { motion, useInView, Variants } from "framer-motion";
+import { useRef } from "react";
+
 const Skills = () => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
   const skillCategories = [
     {
       number: "01",
@@ -22,20 +28,48 @@ const Skills = () => {
     }
   ];
 
+  const containerVariants: Variants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.15, delayChildren: 0.1 }
+    }
+  };
+
+  const itemVariants: Variants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: { opacity: 1, y: 0 }
+  };
+
   return (
-    <section id="skills" className="py-32 bg-background">
+    <section id="skills" className="py-32 bg-background" ref={ref}>
       <div className="container mx-auto px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="mb-20">
+          <motion.div 
+            className="mb-20"
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+            transition={{ duration: 0.6 }}
+          >
             <h2 className="text-minimal text-muted-foreground mb-4">TECHNICAL SKILLS</h2>
             <h3 className="text-4xl md:text-6xl font-light text-architectural">
               What I Work With
             </h3>
-          </div>
+          </motion.div>
           
-          <div className="grid md:grid-cols-2 gap-x-20 gap-y-16">
+          <motion.div 
+            className="grid md:grid-cols-2 gap-x-20 gap-y-16"
+            variants={containerVariants}
+            initial="hidden"
+            animate={isInView ? "visible" : "hidden"}
+          >
             {skillCategories.map((category, index) => (
-              <div key={index} className="group">
+              <motion.div 
+                key={index} 
+                className="group" 
+                variants={itemVariants}
+                transition={{ duration: 0.6 }}
+              >
                 <div className="flex items-start space-x-6">
                   <span className="text-minimal text-muted-foreground font-medium">
                     {category.number}
@@ -56,9 +90,9 @@ const Skills = () => {
                     </div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
