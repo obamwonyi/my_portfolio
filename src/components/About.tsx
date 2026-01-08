@@ -1,10 +1,25 @@
+import { motion, useInView, Variants } from "framer-motion";
+import { useRef } from "react";
+
 const About = () => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  const itemVariants: Variants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0 }
+  };
+
   return (
-    <section id="about" className="py-32 bg-muted/20">
+    <section id="about" className="py-32 bg-muted/20" ref={ref}>
       <div className="container mx-auto px-6">
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 gap-20 items-center">
-            <div>
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
+              transition={{ duration: 0.6 }}
+            >
               <h2 className="text-minimal text-muted-foreground mb-4">ABOUT ME</h2>
               <h3 className="text-4xl md:text-6xl font-light text-architectural mb-12">
                 Background
@@ -23,28 +38,53 @@ const About = () => {
                   development, and creating systems that scale efficiently.
                 </p>
               </div>
-            </div>
+            </motion.div>
             
-            <div className="space-y-12">
+            <motion.div 
+              className="space-y-12"
+              initial={{ opacity: 0, x: 30 }}
+              animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
               <div>
                 <h4 className="text-minimal text-muted-foreground mb-6">APPROACH</h4>
                 <div className="space-y-6">
-                  <div className="border-l-2 border-foreground pl-6">
+                  <motion.div 
+                    className="border-l-2 border-foreground pl-6"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                    transition={{ duration: 0.5, delay: 0.3 }}
+                  >
                     <h5 className="text-lg font-medium mb-2">Backend First</h5>
                     <p className="text-muted-foreground">Building robust APIs and infrastructure that scales</p>
-                  </div>
-                  <div className="border-l-2 border-foreground pl-6">
+                  </motion.div>
+                  <motion.div 
+                    className="border-l-2 border-foreground pl-6"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                    transition={{ duration: 0.5, delay: 0.4 }}
+                  >
                     <h5 className="text-lg font-medium mb-2">Test-Driven</h5>
                     <p className="text-muted-foreground">Writing reliable, maintainable code through comprehensive testing</p>
-                  </div>
-                  <div className="border-l-2 border-foreground pl-6">
+                  </motion.div>
+                  <motion.div 
+                    className="border-l-2 border-foreground pl-6"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                    transition={{ duration: 0.5, delay: 0.5 }}
+                  >
                     <h5 className="text-lg font-medium mb-2">Cloud Native</h5>
                     <p className="text-muted-foreground">Leveraging modern cloud platforms and containerization</p>
-                  </div>
+                  </motion.div>
                 </div>
               </div>
               
-              <div className="pt-8 border-t border-border">
+              <motion.div 
+                className="pt-8 border-t border-border"
+                initial={{ opacity: 0, y: 20 }}
+                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                transition={{ duration: 0.5, delay: 0.6 }}
+              >
                 <div className="grid grid-cols-2 gap-8">
                   <div>
                     <h4 className="text-minimal text-muted-foreground mb-2">EDUCATION</h4>
@@ -63,8 +103,8 @@ const About = () => {
                     </a>
                   </div>
                 </div>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
           </div>
         </div>
       </div>

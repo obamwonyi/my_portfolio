@@ -1,3 +1,6 @@
+import { motion } from "framer-motion";
+import { Download } from "lucide-react";
+
 const Hero = () => {
   return (
     <section className="relative h-screen flex items-center justify-center overflow-hidden bg-background">
@@ -6,17 +9,39 @@ const Hero = () => {
       
       {/* Content */}
       <div className="relative z-10 text-center max-w-5xl mx-auto px-6">
-        <p className="text-minimal text-muted-foreground mb-6 reveal">SOFTWARE ENGINEER</p>
-        <h1 className="text-5xl md:text-7xl lg:text-8xl font-light text-foreground text-architectural mb-8 reveal">
+        <motion.p 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-minimal text-muted-foreground mb-6"
+        >
+          SOFTWARE ENGINEER
+        </motion.p>
+        <motion.h1 
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.1 }}
+          className="text-5xl md:text-7xl lg:text-8xl font-light text-foreground text-architectural mb-8"
+        >
           DESTINY
           <br />
           OBAMWONYI
-        </h1>
-        <p className="text-xl md:text-2xl text-muted-foreground font-light tracking-wide max-w-2xl mx-auto reveal-delayed mb-12">
+        </motion.h1>
+        <motion.p 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="text-xl md:text-2xl text-muted-foreground font-light tracking-wide max-w-2xl mx-auto mb-12"
+        >
           Building robust backend systems and full-stack applications with Python, Django, React & modern cloud infrastructure
-        </p>
+        </motion.p>
         
-        <div className="flex flex-wrap justify-center gap-4 reveal-delayed">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.5 }}
+          className="flex flex-wrap justify-center gap-4"
+        >
           <a 
             href="#contact" 
             className="px-8 py-3 bg-foreground text-background text-minimal hover:bg-foreground/90 transition-colors duration-300"
@@ -29,16 +54,33 @@ const Hero = () => {
           >
             VIEW WORK
           </a>
-        </div>
+          <a 
+            href="/Destiny_Obamwonyi_Resume.pdf"
+            download
+            className="px-8 py-3 border border-foreground text-foreground text-minimal hover:bg-foreground hover:text-background transition-colors duration-300 flex items-center gap-2"
+          >
+            <Download className="w-4 h-4" />
+            RESUME
+          </a>
+        </motion.div>
       </div>
       
       {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 reveal-delayed">
-        <div className="w-px h-16 bg-foreground/40" />
+      <motion.div 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.6, delay: 0.8 }}
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+      >
+        <motion.div 
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 1.5, repeat: Infinity }}
+          className="w-px h-16 bg-foreground/40" 
+        />
         <div className="text-minimal text-muted-foreground mt-4 rotate-90 origin-center">
           SCROLL
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 };
